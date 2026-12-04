@@ -513,7 +513,7 @@ function highlight(names){
 const boardCanvas = document.createElement('canvas'); boardCanvas.width = 1024; boardCanvas.height = 300;
 const boardTex = new THREE.CanvasTexture(boardCanvas); boardTex.colorSpace = THREE.SRGBColorSpace;
 const board = new THREE.Sprite(new THREE.SpriteMaterial({ map:boardTex, depthTest:false, transparent:true, toneMapped:false }));
-board.renderOrder = 20; board.position.set(0, 0.45, 0); root.add(board);
+board.renderOrder = 20; board.position.set(0, 0.36, 0); root.add(board);
 let BW = 0.36; board.scale.set(BW, BW*300/1024, 1);
 let stepCaption = ['', '', COL.wb1], flashTimer = null;
 function drawBoard(title, line, color){
@@ -1067,7 +1067,7 @@ async function startMarker(){
 function stopMarker(silent){
   if (held && mind){ mind.scene.remove(world); world.matrixAutoUpdate = true; held = false; }
   removeEventListener('deviceorientation', onOri); $('mkLost').hidden = true;
-  BW = 0.36; board.position.set(0, 0.45, 0); board.scale.set(BW, BW*300/1024, 1); islam.position.x = -0.41;
+  BW = 0.36; board.position.set(0, 0.36, 0); board.scale.set(BW, BW*300/1024, 1); islam.position.x = -0.41;
   try{ if (mind){ mind.renderer.setAnimationLoop(null); mind.stop(); } }catch(e){}
   if (mindAnchor) mindAnchor.group.remove(world);
   scene.add(world); world.position.set(0,0,0); world.rotation.set(0,0,0); world.scale.setScalar(1); shadowCatcher.visible = true;
